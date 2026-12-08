@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from yggy.models.list_document_triples200_response_triples_inner import ListDocumentTriples200ResponseTriplesInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +29,10 @@ class ListDocumentTriples200Response(BaseModel):
     ListDocumentTriples200Response
     """ # noqa: E501
     triples: List[ListDocumentTriples200ResponseTriplesInner]
-    count: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["triples", "count"]
+    count: Union[StrictFloat, StrictInt] = Field(description="Triples in this page")
+    has_more: StrictBool = Field(description="True when more triples follow this page", alias="hasMore")
+    next_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Pass as `offset` to read the next page", alias="nextOffset")
+    __properties: ClassVar[List[str]] = ["triples", "count", "hasMore", "nextOffset"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,7 +93,9 @@ class ListDocumentTriples200Response(BaseModel):
 
         _obj = cls.model_validate({
             "triples": [ListDocumentTriples200ResponseTriplesInner.from_dict(_item) for _item in obj["triples"]] if obj.get("triples") is not None else None,
-            "count": obj.get("count")
+            "count": obj.get("count"),
+            "hasMore": obj.get("hasMore"),
+            "nextOffset": obj.get("nextOffset")
         })
         return _obj
 

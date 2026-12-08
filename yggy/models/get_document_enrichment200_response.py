@@ -18,26 +18,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
-from yggy.models.list_projects400_response_error import ListProjects400ResponseError
+from yggy.models.get_document_enrichment200_response_records_inner import GetDocumentEnrichment200ResponseRecordsInner
 from typing import Optional, Set
 from typing_extensions import Self
 
-class ListProjects400Response(BaseModel):
+class GetDocumentEnrichment200Response(BaseModel):
     """
-    ListProjects400Response
+    GetDocumentEnrichment200Response
     """ # noqa: E501
-    success: StrictBool
-    error: ListProjects400ResponseError
-    __properties: ClassVar[List[str]] = ["success", "error"]
-
-    @field_validator('success')
-    def success_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['false']):
-            raise ValueError("must be one of enum values ('false')")
-        return value
+    document_id: StrictStr = Field(alias="documentId")
+    records: List[GetDocumentEnrichment200ResponseRecordsInner]
+    __properties: ClassVar[List[str]] = ["documentId", "records"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -57,7 +50,7 @@ class ListProjects400Response(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ListProjects400Response from a JSON string"""
+        """Create an instance of GetDocumentEnrichment200Response from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -78,14 +71,18 @@ class ListProjects400Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of error
-        if self.error:
-            _dict['error'] = self.error.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in records (list)
+        _items = []
+        if self.records:
+            for _item_records in self.records:
+                if _item_records:
+                    _items.append(_item_records.to_dict())
+            _dict['records'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ListProjects400Response from a dict"""
+        """Create an instance of GetDocumentEnrichment200Response from a dict"""
         if obj is None:
             return None
 
@@ -93,8 +90,8 @@ class ListProjects400Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "success": obj.get("success"),
-            "error": ListProjects400ResponseError.from_dict(obj["error"]) if obj.get("error") is not None else None
+            "documentId": obj.get("documentId"),
+            "records": [GetDocumentEnrichment200ResponseRecordsInner.from_dict(_item) for _item in obj["records"]] if obj.get("records") is not None else None
         })
         return _obj
 

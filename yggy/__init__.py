@@ -15,12 +15,13 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # Define package exports
 __all__ = [
     "ChatApi",
     "DocumentsApi",
+    "EnrichmentApi",
     "GraphApi",
     "GraphExportsApi",
     "OntologyApi",
@@ -35,6 +36,8 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AppErrorResponse",
+    "AppErrorResponseError",
     "Chat200Response",
     "Chat200ResponseData",
     "Chat200ResponseDataCitationsInner",
@@ -58,41 +61,80 @@ __all__ = [
     "EntityReadDocumentsInnerLiteralsInner",
     "EntityReadEntity",
     "EntityReadEntityIdentity",
+    "GetDocumentEnrichment200Response",
+    "GetDocumentEnrichment200ResponseRecordsInner",
+    "GetDocumentEnrichment200ResponseRecordsInnerAcl",
+    "GetDocumentEnrichment200ResponseRecordsInnerAclPrincipalsInner",
+    "GetDocumentEnrichment200ResponseRecordsInnerExtraValue",
+    "GetDocumentEnrichment200ResponseRecordsInnerLabelsInner",
+    "GetDocumentEnrichment200ResponseRecordsInnerPiiInner",
+    "GetDocumentEnrichment200ResponseRecordsInnerProducer",
     "GetDocumentStatus200Response",
     "GetDocumentStatus200ResponseStepsInner",
     "GetOntologyOverview200Response",
     "GetOntologyOverview200ResponseTotals",
     "GetOntologyOverview401Response",
+    "HowSure",
+    "HowSureReasonsInner",
+    "HowSureReasonsInnerOneOf",
+    "HowSureReasonsInnerOneOf1",
+    "HowSureReasonsInnerOneOf2",
     "ListDocumentTriples200Response",
     "ListDocumentTriples200ResponseTriplesInner",
+    "ListDocumentTriples200ResponseTriplesInnerObjectIdentity",
     "ListDocumentTriples200ResponseTriplesInnerQualifiers",
     "ListDocumentTriples200ResponseTriplesInnerSubjectIdentity",
     "ListDocuments200Response",
     "ListDocuments200ResponseDocumentsInner",
     "ListDocuments200ResponseDocumentsInnerAttachedTo",
+    "ListDocuments200ResponseDocumentsInnerDuplicateOf",
+    "ListDocuments200ResponseDocumentsInnerDuplicatesInner",
+    "ListDocuments200ResponseDocumentsInnerDuplicatesInnerConnection",
     "ListDocuments200ResponseDocumentsInnerMailAttachmentsInner",
+    "ListDocuments200ResponseDocumentsInnerStorageLocation",
+    "ListDocuments200ResponseDocumentsInnerStorageLocationOneOf",
+    "ListDocuments200ResponseDocumentsInnerStorageLocationOneOf1",
+    "ListEnrichmentServices200Response",
+    "ListEnrichmentServices200ResponseServicesInner",
     "ListGraphExports200Response",
     "ListGraphExports200ResponseExportsInner",
     "ListProjects200Response",
     "ListProjects200ResponseProjectsInner",
-    "ListProjects400Response",
-    "ListProjects400ResponseError",
+    "PushEnrichment200Response",
+    "PushEnrichment200ResponseResultsInner",
+    "PushEnrichmentRequest",
+    "PushEnrichmentRequestRecordsInner",
+    "PushEnrichmentRequestRecordsInnerAcl",
+    "PushEnrichmentRequestRecordsInnerAclPrincipalsInner",
+    "PushEnrichmentRequestRecordsInnerExtraValue",
+    "PushEnrichmentRequestRecordsInnerLabelsInner",
+    "PushEnrichmentRequestRecordsInnerPii",
+    "PushEnrichmentRequestRecordsInnerPiiFindingsInner",
+    "PushEnrichmentRequestRecordsInnerProducer",
+    "PushEnrichmentRequestRecordsInnerSubject",
     "QueryProject200Response",
     "QueryProject200ResponseArchivedHitsInner",
     "QueryProject200ResponseContextsInner",
+    "QueryProject200ResponseContextsInnerPathInner",
     "QueryProject200ResponseEntitiesInner",
     "QueryProject200ResponseEntitiesInnerIdentity",
+    "QueryProject200ResponseGraph",
+    "QueryProject200ResponseGraphReached",
     "QueryProject200ResponseTriplesInner",
+    "QueryProject200ResponseTriplesInnerObject",
+    "QueryProject200ResponseTriplesInnerPredicate",
     "QueryProject200ResponseTriplesInnerSubject",
     "QueryProjectRequest",
     "RetryDocument202Response",
     "UploadDocument202Response",
     "UploadDocument400Response",
+    "UploadDocumentRequestSourceCreatedAt",
 ]
 
 # import apis into sdk package
 from yggy.api.chat_api import ChatApi as ChatApi
 from yggy.api.documents_api import DocumentsApi as DocumentsApi
+from yggy.api.enrichment_api import EnrichmentApi as EnrichmentApi
 from yggy.api.graph_api import GraphApi as GraphApi
 from yggy.api.graph_exports_api import GraphExportsApi as GraphExportsApi
 from yggy.api.ontology_api import OntologyApi as OntologyApi
@@ -111,6 +153,8 @@ from yggy.exceptions import ApiAttributeError as ApiAttributeError
 from yggy.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from yggy.models.app_error_response import AppErrorResponse as AppErrorResponse
+from yggy.models.app_error_response_error import AppErrorResponseError as AppErrorResponseError
 from yggy.models.chat200_response import Chat200Response as Chat200Response
 from yggy.models.chat200_response_data import Chat200ResponseData as Chat200ResponseData
 from yggy.models.chat200_response_data_citations_inner import Chat200ResponseDataCitationsInner as Chat200ResponseDataCitationsInner
@@ -134,34 +178,72 @@ from yggy.models.entity_read_documents_inner_facts_inner_other import EntityRead
 from yggy.models.entity_read_documents_inner_literals_inner import EntityReadDocumentsInnerLiteralsInner as EntityReadDocumentsInnerLiteralsInner
 from yggy.models.entity_read_entity import EntityReadEntity as EntityReadEntity
 from yggy.models.entity_read_entity_identity import EntityReadEntityIdentity as EntityReadEntityIdentity
+from yggy.models.get_document_enrichment200_response import GetDocumentEnrichment200Response as GetDocumentEnrichment200Response
+from yggy.models.get_document_enrichment200_response_records_inner import GetDocumentEnrichment200ResponseRecordsInner as GetDocumentEnrichment200ResponseRecordsInner
+from yggy.models.get_document_enrichment200_response_records_inner_acl import GetDocumentEnrichment200ResponseRecordsInnerAcl as GetDocumentEnrichment200ResponseRecordsInnerAcl
+from yggy.models.get_document_enrichment200_response_records_inner_acl_principals_inner import GetDocumentEnrichment200ResponseRecordsInnerAclPrincipalsInner as GetDocumentEnrichment200ResponseRecordsInnerAclPrincipalsInner
+from yggy.models.get_document_enrichment200_response_records_inner_extra_value import GetDocumentEnrichment200ResponseRecordsInnerExtraValue as GetDocumentEnrichment200ResponseRecordsInnerExtraValue
+from yggy.models.get_document_enrichment200_response_records_inner_labels_inner import GetDocumentEnrichment200ResponseRecordsInnerLabelsInner as GetDocumentEnrichment200ResponseRecordsInnerLabelsInner
+from yggy.models.get_document_enrichment200_response_records_inner_pii_inner import GetDocumentEnrichment200ResponseRecordsInnerPiiInner as GetDocumentEnrichment200ResponseRecordsInnerPiiInner
+from yggy.models.get_document_enrichment200_response_records_inner_producer import GetDocumentEnrichment200ResponseRecordsInnerProducer as GetDocumentEnrichment200ResponseRecordsInnerProducer
 from yggy.models.get_document_status200_response import GetDocumentStatus200Response as GetDocumentStatus200Response
 from yggy.models.get_document_status200_response_steps_inner import GetDocumentStatus200ResponseStepsInner as GetDocumentStatus200ResponseStepsInner
 from yggy.models.get_ontology_overview200_response import GetOntologyOverview200Response as GetOntologyOverview200Response
 from yggy.models.get_ontology_overview200_response_totals import GetOntologyOverview200ResponseTotals as GetOntologyOverview200ResponseTotals
 from yggy.models.get_ontology_overview401_response import GetOntologyOverview401Response as GetOntologyOverview401Response
+from yggy.models.how_sure import HowSure as HowSure
+from yggy.models.how_sure_reasons_inner import HowSureReasonsInner as HowSureReasonsInner
+from yggy.models.how_sure_reasons_inner_one_of import HowSureReasonsInnerOneOf as HowSureReasonsInnerOneOf
+from yggy.models.how_sure_reasons_inner_one_of1 import HowSureReasonsInnerOneOf1 as HowSureReasonsInnerOneOf1
+from yggy.models.how_sure_reasons_inner_one_of2 import HowSureReasonsInnerOneOf2 as HowSureReasonsInnerOneOf2
 from yggy.models.list_document_triples200_response import ListDocumentTriples200Response as ListDocumentTriples200Response
 from yggy.models.list_document_triples200_response_triples_inner import ListDocumentTriples200ResponseTriplesInner as ListDocumentTriples200ResponseTriplesInner
+from yggy.models.list_document_triples200_response_triples_inner_object_identity import ListDocumentTriples200ResponseTriplesInnerObjectIdentity as ListDocumentTriples200ResponseTriplesInnerObjectIdentity
 from yggy.models.list_document_triples200_response_triples_inner_qualifiers import ListDocumentTriples200ResponseTriplesInnerQualifiers as ListDocumentTriples200ResponseTriplesInnerQualifiers
 from yggy.models.list_document_triples200_response_triples_inner_subject_identity import ListDocumentTriples200ResponseTriplesInnerSubjectIdentity as ListDocumentTriples200ResponseTriplesInnerSubjectIdentity
 from yggy.models.list_documents200_response import ListDocuments200Response as ListDocuments200Response
 from yggy.models.list_documents200_response_documents_inner import ListDocuments200ResponseDocumentsInner as ListDocuments200ResponseDocumentsInner
 from yggy.models.list_documents200_response_documents_inner_attached_to import ListDocuments200ResponseDocumentsInnerAttachedTo as ListDocuments200ResponseDocumentsInnerAttachedTo
+from yggy.models.list_documents200_response_documents_inner_duplicate_of import ListDocuments200ResponseDocumentsInnerDuplicateOf as ListDocuments200ResponseDocumentsInnerDuplicateOf
+from yggy.models.list_documents200_response_documents_inner_duplicates_inner import ListDocuments200ResponseDocumentsInnerDuplicatesInner as ListDocuments200ResponseDocumentsInnerDuplicatesInner
+from yggy.models.list_documents200_response_documents_inner_duplicates_inner_connection import ListDocuments200ResponseDocumentsInnerDuplicatesInnerConnection as ListDocuments200ResponseDocumentsInnerDuplicatesInnerConnection
 from yggy.models.list_documents200_response_documents_inner_mail_attachments_inner import ListDocuments200ResponseDocumentsInnerMailAttachmentsInner as ListDocuments200ResponseDocumentsInnerMailAttachmentsInner
+from yggy.models.list_documents200_response_documents_inner_storage_location import ListDocuments200ResponseDocumentsInnerStorageLocation as ListDocuments200ResponseDocumentsInnerStorageLocation
+from yggy.models.list_documents200_response_documents_inner_storage_location_one_of import ListDocuments200ResponseDocumentsInnerStorageLocationOneOf as ListDocuments200ResponseDocumentsInnerStorageLocationOneOf
+from yggy.models.list_documents200_response_documents_inner_storage_location_one_of1 import ListDocuments200ResponseDocumentsInnerStorageLocationOneOf1 as ListDocuments200ResponseDocumentsInnerStorageLocationOneOf1
+from yggy.models.list_enrichment_services200_response import ListEnrichmentServices200Response as ListEnrichmentServices200Response
+from yggy.models.list_enrichment_services200_response_services_inner import ListEnrichmentServices200ResponseServicesInner as ListEnrichmentServices200ResponseServicesInner
 from yggy.models.list_graph_exports200_response import ListGraphExports200Response as ListGraphExports200Response
 from yggy.models.list_graph_exports200_response_exports_inner import ListGraphExports200ResponseExportsInner as ListGraphExports200ResponseExportsInner
 from yggy.models.list_projects200_response import ListProjects200Response as ListProjects200Response
 from yggy.models.list_projects200_response_projects_inner import ListProjects200ResponseProjectsInner as ListProjects200ResponseProjectsInner
-from yggy.models.list_projects400_response import ListProjects400Response as ListProjects400Response
-from yggy.models.list_projects400_response_error import ListProjects400ResponseError as ListProjects400ResponseError
+from yggy.models.push_enrichment200_response import PushEnrichment200Response as PushEnrichment200Response
+from yggy.models.push_enrichment200_response_results_inner import PushEnrichment200ResponseResultsInner as PushEnrichment200ResponseResultsInner
+from yggy.models.push_enrichment_request import PushEnrichmentRequest as PushEnrichmentRequest
+from yggy.models.push_enrichment_request_records_inner import PushEnrichmentRequestRecordsInner as PushEnrichmentRequestRecordsInner
+from yggy.models.push_enrichment_request_records_inner_acl import PushEnrichmentRequestRecordsInnerAcl as PushEnrichmentRequestRecordsInnerAcl
+from yggy.models.push_enrichment_request_records_inner_acl_principals_inner import PushEnrichmentRequestRecordsInnerAclPrincipalsInner as PushEnrichmentRequestRecordsInnerAclPrincipalsInner
+from yggy.models.push_enrichment_request_records_inner_extra_value import PushEnrichmentRequestRecordsInnerExtraValue as PushEnrichmentRequestRecordsInnerExtraValue
+from yggy.models.push_enrichment_request_records_inner_labels_inner import PushEnrichmentRequestRecordsInnerLabelsInner as PushEnrichmentRequestRecordsInnerLabelsInner
+from yggy.models.push_enrichment_request_records_inner_pii import PushEnrichmentRequestRecordsInnerPii as PushEnrichmentRequestRecordsInnerPii
+from yggy.models.push_enrichment_request_records_inner_pii_findings_inner import PushEnrichmentRequestRecordsInnerPiiFindingsInner as PushEnrichmentRequestRecordsInnerPiiFindingsInner
+from yggy.models.push_enrichment_request_records_inner_producer import PushEnrichmentRequestRecordsInnerProducer as PushEnrichmentRequestRecordsInnerProducer
+from yggy.models.push_enrichment_request_records_inner_subject import PushEnrichmentRequestRecordsInnerSubject as PushEnrichmentRequestRecordsInnerSubject
 from yggy.models.query_project200_response import QueryProject200Response as QueryProject200Response
 from yggy.models.query_project200_response_archived_hits_inner import QueryProject200ResponseArchivedHitsInner as QueryProject200ResponseArchivedHitsInner
 from yggy.models.query_project200_response_contexts_inner import QueryProject200ResponseContextsInner as QueryProject200ResponseContextsInner
+from yggy.models.query_project200_response_contexts_inner_path_inner import QueryProject200ResponseContextsInnerPathInner as QueryProject200ResponseContextsInnerPathInner
 from yggy.models.query_project200_response_entities_inner import QueryProject200ResponseEntitiesInner as QueryProject200ResponseEntitiesInner
 from yggy.models.query_project200_response_entities_inner_identity import QueryProject200ResponseEntitiesInnerIdentity as QueryProject200ResponseEntitiesInnerIdentity
+from yggy.models.query_project200_response_graph import QueryProject200ResponseGraph as QueryProject200ResponseGraph
+from yggy.models.query_project200_response_graph_reached import QueryProject200ResponseGraphReached as QueryProject200ResponseGraphReached
 from yggy.models.query_project200_response_triples_inner import QueryProject200ResponseTriplesInner as QueryProject200ResponseTriplesInner
+from yggy.models.query_project200_response_triples_inner_object import QueryProject200ResponseTriplesInnerObject as QueryProject200ResponseTriplesInnerObject
+from yggy.models.query_project200_response_triples_inner_predicate import QueryProject200ResponseTriplesInnerPredicate as QueryProject200ResponseTriplesInnerPredicate
 from yggy.models.query_project200_response_triples_inner_subject import QueryProject200ResponseTriplesInnerSubject as QueryProject200ResponseTriplesInnerSubject
 from yggy.models.query_project_request import QueryProjectRequest as QueryProjectRequest
 from yggy.models.retry_document202_response import RetryDocument202Response as RetryDocument202Response
 from yggy.models.upload_document202_response import UploadDocument202Response as UploadDocument202Response
 from yggy.models.upload_document400_response import UploadDocument400Response as UploadDocument400Response
+from yggy.models.upload_document_request_source_created_at import UploadDocumentRequestSourceCreatedAt as UploadDocumentRequestSourceCreatedAt
 
