@@ -18,11 +18,14 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from yggy.models.list_documents200_response_documents_inner_attached_to import ListDocuments200ResponseDocumentsInnerAttachedTo
+from yggy.models.list_documents200_response_documents_inner_duplicate_of import ListDocuments200ResponseDocumentsInnerDuplicateOf
+from yggy.models.list_documents200_response_documents_inner_duplicates_inner import ListDocuments200ResponseDocumentsInnerDuplicatesInner
 from yggy.models.list_documents200_response_documents_inner_mail_attachments_inner import ListDocuments200ResponseDocumentsInnerMailAttachmentsInner
+from yggy.models.list_documents200_response_documents_inner_storage_location import ListDocuments200ResponseDocumentsInnerStorageLocation
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -37,6 +40,8 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
     source: Optional[StrictStr] = None
     source_kind: Optional[StrictStr] = Field(default=None, alias="sourceKind")
     origin_system: Optional[StrictStr] = Field(default=None, alias="originSystem")
+    source_external_id: Optional[StrictStr] = Field(default=None, alias="sourceExternalId")
+    refetchable: Optional[StrictBool] = None
     owner_external_id: Optional[StrictStr] = Field(default=None, alias="ownerExternalId")
     owner_display_name: Optional[StrictStr] = Field(default=None, alias="ownerDisplayName")
     content_type: StrictStr = Field(alias="contentType")
@@ -47,6 +52,7 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
     error: Optional[StrictStr] = None
     code: Optional[StrictStr] = None
     failure_message: Optional[StrictStr] = Field(default=None, alias="failureMessage")
+    failed_stage: Optional[StrictStr] = Field(default=None, alias="failedStage")
     storage_url: Optional[StrictStr] = Field(default=None, alias="storageUrl")
     deleted_at: Optional[StrictStr] = Field(default=None, alias="deletedAt")
     note_kind: Optional[StrictStr] = Field(default=None, alias="noteKind")
@@ -65,9 +71,12 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
     source_author: Optional[StrictStr] = Field(default=None, alias="sourceAuthor")
     source_metadata: Optional[StrictStr] = Field(default=None, alias="sourceMetadata")
     attached_to: Optional[ListDocuments200ResponseDocumentsInnerAttachedTo] = Field(default=None, alias="attachedTo")
+    storage_location: Optional[ListDocuments200ResponseDocumentsInnerStorageLocation] = Field(default=None, alias="storageLocation")
     mail_attachments: Optional[List[ListDocuments200ResponseDocumentsInnerMailAttachmentsInner]] = Field(default=None, alias="mailAttachments")
     project_external_id: Optional[StrictStr] = Field(default=None, alias="projectExternalId")
-    __properties: ClassVar[List[str]] = ["documentId", "invocationId", "title", "content", "source", "sourceKind", "originSystem", "ownerExternalId", "ownerDisplayName", "contentType", "status", "createdAt", "updatedAt", "tripleCount", "error", "code", "failureMessage", "storageUrl", "deletedAt", "noteKind", "extractionMethod", "structuredRegions", "provenanceChain", "extractionStats", "processingSummary", "modelUsed", "ocrStrategy", "inferenceMode", "extractionGuidanceRevision", "guidanceRecommendations", "sourceCreatedAt", "sourceModifiedAt", "sourceAuthor", "sourceMetadata", "attachedTo", "mailAttachments", "projectExternalId"]
+    duplicate_of: Optional[ListDocuments200ResponseDocumentsInnerDuplicateOf] = Field(default=None, alias="duplicateOf")
+    duplicates: Optional[List[ListDocuments200ResponseDocumentsInnerDuplicatesInner]] = None
+    __properties: ClassVar[List[str]] = ["documentId", "invocationId", "title", "content", "source", "sourceKind", "originSystem", "sourceExternalId", "refetchable", "ownerExternalId", "ownerDisplayName", "contentType", "status", "createdAt", "updatedAt", "tripleCount", "error", "code", "failureMessage", "failedStage", "storageUrl", "deletedAt", "noteKind", "extractionMethod", "structuredRegions", "provenanceChain", "extractionStats", "processingSummary", "modelUsed", "ocrStrategy", "inferenceMode", "extractionGuidanceRevision", "guidanceRecommendations", "sourceCreatedAt", "sourceModifiedAt", "sourceAuthor", "sourceMetadata", "attachedTo", "storageLocation", "mailAttachments", "projectExternalId", "duplicateOf", "duplicates"]
 
     @field_validator('source_kind')
     def source_kind_validate_enum(cls, value):
@@ -75,8 +84,8 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['UPLOAD', 'GOOGLE_DRIVE', 'MICROSOFT_DRIVE', 'GMAIL', 'OUTLOOK', 'SLACK', 'NOTION', 'LINEAR', 'CHAT', 'SEED', 'LINK', 'SHARED', 'FORWARDED']):
-            raise ValueError("must be one of enum values ('UPLOAD', 'GOOGLE_DRIVE', 'MICROSOFT_DRIVE', 'GMAIL', 'OUTLOOK', 'SLACK', 'NOTION', 'LINEAR', 'CHAT', 'SEED', 'LINK', 'SHARED', 'FORWARDED')")
+        if value not in set(['CHAT', 'CONFLUENCE', 'CONNECTOR', 'FORWARDED', 'GITHUB', 'GITLAB', 'GMAIL', 'GOOGLE_DRIVE', 'HUBSPOT', 'JIRA', 'LINEAR', 'LINK', 'MCP', 'MICROSOFT_DRIVE', 'NOTION', 'OUTLOOK', 'SALESFORCE', 'SEED', 'SHARED', 'SLACK', 'UPLOAD']):
+            raise ValueError("must be one of enum values ('CHAT', 'CONFLUENCE', 'CONNECTOR', 'FORWARDED', 'GITHUB', 'GITLAB', 'GMAIL', 'GOOGLE_DRIVE', 'HUBSPOT', 'JIRA', 'LINEAR', 'LINK', 'MCP', 'MICROSOFT_DRIVE', 'NOTION', 'OUTLOOK', 'SALESFORCE', 'SEED', 'SHARED', 'SLACK', 'UPLOAD')")
         return value
 
     @field_validator('status')
@@ -84,6 +93,16 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
         """Validates the enum"""
         if value not in set(['PENDING', 'PROCESSING', 'COMPLETED', 'FAILED', 'STORED']):
             raise ValueError("must be one of enum values ('PENDING', 'PROCESSING', 'COMPLETED', 'FAILED', 'STORED')")
+        return value
+
+    @field_validator('failed_stage')
+    def failed_stage_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['parse', 'detection', 'extract', 'resolve', 'insert', 'finalize']):
+            raise ValueError("must be one of enum values ('parse', 'detection', 'extract', 'resolve', 'insert', 'finalize')")
         return value
 
     @field_validator('extraction_method')
@@ -138,6 +157,9 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of attached_to
         if self.attached_to:
             _dict['attachedTo'] = self.attached_to.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of storage_location
+        if self.storage_location:
+            _dict['storageLocation'] = self.storage_location.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in mail_attachments (list)
         _items = []
         if self.mail_attachments:
@@ -145,6 +167,16 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
                 if _item_mail_attachments:
                     _items.append(_item_mail_attachments.to_dict())
             _dict['mailAttachments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of duplicate_of
+        if self.duplicate_of:
+            _dict['duplicateOf'] = self.duplicate_of.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in duplicates (list)
+        _items = []
+        if self.duplicates:
+            for _item_duplicates in self.duplicates:
+                if _item_duplicates:
+                    _items.append(_item_duplicates.to_dict())
+            _dict['duplicates'] = _items
         # set to None if source_kind (nullable) is None
         # and model_fields_set contains the field
         if self.source_kind is None and "source_kind" in self.model_fields_set:
@@ -154,6 +186,11 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
         # and model_fields_set contains the field
         if self.origin_system is None and "origin_system" in self.model_fields_set:
             _dict['originSystem'] = None
+
+        # set to None if source_external_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_external_id is None and "source_external_id" in self.model_fields_set:
+            _dict['sourceExternalId'] = None
 
         # set to None if owner_external_id (nullable) is None
         # and model_fields_set contains the field
@@ -235,6 +272,11 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
         if self.source_metadata is None and "source_metadata" in self.model_fields_set:
             _dict['sourceMetadata'] = None
 
+        # set to None if storage_location (nullable) is None
+        # and model_fields_set contains the field
+        if self.storage_location is None and "storage_location" in self.model_fields_set:
+            _dict['storageLocation'] = None
+
         # set to None if project_external_id (nullable) is None
         # and model_fields_set contains the field
         if self.project_external_id is None and "project_external_id" in self.model_fields_set:
@@ -259,6 +301,8 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
             "source": obj.get("source"),
             "sourceKind": obj.get("sourceKind"),
             "originSystem": obj.get("originSystem"),
+            "sourceExternalId": obj.get("sourceExternalId"),
+            "refetchable": obj.get("refetchable"),
             "ownerExternalId": obj.get("ownerExternalId"),
             "ownerDisplayName": obj.get("ownerDisplayName"),
             "contentType": obj.get("contentType"),
@@ -269,6 +313,7 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
             "error": obj.get("error"),
             "code": obj.get("code"),
             "failureMessage": obj.get("failureMessage"),
+            "failedStage": obj.get("failedStage"),
             "storageUrl": obj.get("storageUrl"),
             "deletedAt": obj.get("deletedAt"),
             "noteKind": obj.get("noteKind"),
@@ -287,8 +332,11 @@ class ListDocuments200ResponseDocumentsInner(BaseModel):
             "sourceAuthor": obj.get("sourceAuthor"),
             "sourceMetadata": obj.get("sourceMetadata"),
             "attachedTo": ListDocuments200ResponseDocumentsInnerAttachedTo.from_dict(obj["attachedTo"]) if obj.get("attachedTo") is not None else None,
+            "storageLocation": ListDocuments200ResponseDocumentsInnerStorageLocation.from_dict(obj["storageLocation"]) if obj.get("storageLocation") is not None else None,
             "mailAttachments": [ListDocuments200ResponseDocumentsInnerMailAttachmentsInner.from_dict(_item) for _item in obj["mailAttachments"]] if obj.get("mailAttachments") is not None else None,
-            "projectExternalId": obj.get("projectExternalId")
+            "projectExternalId": obj.get("projectExternalId"),
+            "duplicateOf": ListDocuments200ResponseDocumentsInnerDuplicateOf.from_dict(obj["duplicateOf"]) if obj.get("duplicateOf") is not None else None,
+            "duplicates": [ListDocuments200ResponseDocumentsInnerDuplicatesInner.from_dict(_item) for _item in obj["duplicates"]] if obj.get("duplicates") is not None else None
         })
         return _obj
 

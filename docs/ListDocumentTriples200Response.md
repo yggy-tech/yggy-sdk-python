@@ -6,7 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **triples** | [**List[ListDocumentTriples200ResponseTriplesInner]**](ListDocumentTriples200ResponseTriplesInner.md) |  | 
-**count** | **float** |  | 
+**count** | **float** | Triples in this page | 
+**has_more** | **bool** | True when more triples follow this page | 
+**next_offset** | **float** | Pass as &#x60;offset&#x60; to read the next page | [optional] 
 
 ## Example
 

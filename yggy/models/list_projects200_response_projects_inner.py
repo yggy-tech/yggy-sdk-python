@@ -18,9 +18,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from yggy.models.list_projects200_response_projects_inner_fingerprint_inner import ListProjects200ResponseProjectsInnerFingerprintInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -35,6 +36,7 @@ class ListProjects200ResponseProjectsInner(BaseModel):
     organization_id: StrictStr = Field(alias="organizationId")
     external_id: Optional[StrictStr] = Field(default=None, alias="externalId")
     kind: Optional[StrictStr] = None
+    visibility: StrictStr = Field(description="Who in the organization can see that this project exists. `private` (the default): only project members and organization owners and admins. `public`: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always `private`.")
     extraction_purpose: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, alias="extractionPurpose")
     extraction_include: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=120)]], Field(max_length=25)]] = Field(default=None, alias="extractionInclude")
     extraction_skip: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=120)]], Field(max_length=25)]] = Field(default=None, alias="extractionSkip")
@@ -42,10 +44,12 @@ class ListProjects200ResponseProjectsInner(BaseModel):
     entity_merge_mode: Optional[StrictStr] = Field(default=None, alias="entityMergeMode")
     created_at: Optional[StrictStr] = Field(default=None, alias="createdAt")
     updated_at: Optional[StrictStr] = Field(default=None, alias="updatedAt")
-    document_count: Annotated[int, Field(strict=True, ge=0)] = Field(alias="documentCount")
-    triple_count: Annotated[int, Field(strict=True, ge=0)] = Field(alias="tripleCount")
-    entity_count: Annotated[int, Field(strict=True, ge=0)] = Field(alias="entityCount")
-    __properties: ClassVar[List[str]] = ["id", "slug", "name", "color", "organizationId", "externalId", "kind", "extractionPurpose", "extractionInclude", "extractionSkip", "extractionGuidanceRevision", "entityMergeMode", "createdAt", "updatedAt", "documentCount", "tripleCount", "entityCount"]
+    document_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(description="Documents in the project. Null when `isMember` is false: a public project's numbers are for its members only.", alias="documentCount")
+    triple_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(description="Relations (triples) in the project. Null when `isMember` is false: a public project's numbers are for its members only.", alias="tripleCount")
+    entity_count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(description="Entities in the project. Null when `isMember` is false: a public project's numbers are for its members only.", alias="entityCount")
+    fingerprint: Optional[Annotated[List[ListProjects200ResponseProjectsInnerFingerprintInner], Field(max_length=6)]] = Field(description="The project's biggest groups, up to 6, largest first, without names or ids. An empty list for a project without entities; null while the project's groups are being prepared, when your organization has no groups to read, and when `isMember` is false.")
+    is_member: StrictBool = Field(description="True when the caller can open the project: a project member, an organization owner or admin, or an organization API key. False for a public project the caller is not a member of.", alias="isMember")
+    __properties: ClassVar[List[str]] = ["id", "slug", "name", "color", "organizationId", "externalId", "kind", "visibility", "extractionPurpose", "extractionInclude", "extractionSkip", "extractionGuidanceRevision", "entityMergeMode", "createdAt", "updatedAt", "documentCount", "tripleCount", "entityCount", "fingerprint", "isMember"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -53,8 +57,15 @@ class ListProjects200ResponseProjectsInner(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['shared', 'personal']):
-            raise ValueError("must be one of enum values ('shared', 'personal')")
+        if value not in set(['shared', 'personal', 'migration', 'systems']):
+            raise ValueError("must be one of enum values ('shared', 'personal', 'migration', 'systems')")
+        return value
+
+    @field_validator('visibility')
+    def visibility_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['private', 'public']):
+            raise ValueError("must be one of enum values ('private', 'public')")
         return value
 
     @field_validator('entity_merge_mode')
@@ -106,6 +117,13 @@ class ListProjects200ResponseProjectsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in fingerprint (list)
+        _items = []
+        if self.fingerprint:
+            for _item_fingerprint in self.fingerprint:
+                if _item_fingerprint:
+                    _items.append(_item_fingerprint.to_dict())
+            _dict['fingerprint'] = _items
         # set to None if external_id (nullable) is None
         # and model_fields_set contains the field
         if self.external_id is None and "external_id" in self.model_fields_set:
@@ -115,6 +133,26 @@ class ListProjects200ResponseProjectsInner(BaseModel):
         # and model_fields_set contains the field
         if self.extraction_purpose is None and "extraction_purpose" in self.model_fields_set:
             _dict['extractionPurpose'] = None
+
+        # set to None if document_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.document_count is None and "document_count" in self.model_fields_set:
+            _dict['documentCount'] = None
+
+        # set to None if triple_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.triple_count is None and "triple_count" in self.model_fields_set:
+            _dict['tripleCount'] = None
+
+        # set to None if entity_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.entity_count is None and "entity_count" in self.model_fields_set:
+            _dict['entityCount'] = None
+
+        # set to None if fingerprint (nullable) is None
+        # and model_fields_set contains the field
+        if self.fingerprint is None and "fingerprint" in self.model_fields_set:
+            _dict['fingerprint'] = None
 
         return _dict
 
@@ -135,6 +173,7 @@ class ListProjects200ResponseProjectsInner(BaseModel):
             "organizationId": obj.get("organizationId"),
             "externalId": obj.get("externalId"),
             "kind": obj.get("kind"),
+            "visibility": obj.get("visibility"),
             "extractionPurpose": obj.get("extractionPurpose"),
             "extractionInclude": obj.get("extractionInclude"),
             "extractionSkip": obj.get("extractionSkip"),
@@ -144,7 +183,9 @@ class ListProjects200ResponseProjectsInner(BaseModel):
             "updatedAt": obj.get("updatedAt"),
             "documentCount": obj.get("documentCount"),
             "tripleCount": obj.get("tripleCount"),
-            "entityCount": obj.get("entityCount")
+            "entityCount": obj.get("entityCount"),
+            "fingerprint": [ListProjects200ResponseProjectsInnerFingerprintInner.from_dict(_item) for _item in obj["fingerprint"]] if obj.get("fingerprint") is not None else None,
+            "isMember": obj.get("isMember")
         })
         return _obj
 
