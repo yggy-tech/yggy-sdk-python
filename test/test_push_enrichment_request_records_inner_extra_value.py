@@ -15,10 +15,10 @@
 
 import unittest
 
-from yggy.models.list_projects400_response_error import ListProjects400ResponseError
+from yggy.models.push_enrichment_request_records_inner_extra_value import PushEnrichmentRequestRecordsInnerExtraValue
 
-class TestListProjects400ResponseError(unittest.TestCase):
-    """ListProjects400ResponseError unit test stubs"""
+class TestPushEnrichmentRequestRecordsInnerExtraValue(unittest.TestCase):
+    """PushEnrichmentRequestRecordsInnerExtraValue unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,29 +26,24 @@ class TestListProjects400ResponseError(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> ListProjects400ResponseError:
-        """Test ListProjects400ResponseError
+    def make_instance(self, include_optional) -> PushEnrichmentRequestRecordsInnerExtraValue:
+        """Test PushEnrichmentRequestRecordsInnerExtraValue
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `ListProjects400ResponseError`
+        # uncomment below to create an instance of `PushEnrichmentRequestRecordsInnerExtraValue`
         """
-        model = ListProjects400ResponseError()
+        model = PushEnrichmentRequestRecordsInnerExtraValue()
         if include_optional:
-            return ListProjects400ResponseError(
-                message = '',
-                code = 'INTERNAL_ERROR',
-                details = None
+            return PushEnrichmentRequestRecordsInnerExtraValue(
             )
         else:
-            return ListProjects400ResponseError(
-                message = '',
-                code = 'INTERNAL_ERROR',
+            return PushEnrichmentRequestRecordsInnerExtraValue(
         )
         """
 
-    def testListProjects400ResponseError(self):
-        """Test ListProjects400ResponseError"""
+    def testPushEnrichmentRequestRecordsInnerExtraValue(self):
+        """Test PushEnrichmentRequestRecordsInnerExtraValue"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

@@ -43,6 +43,7 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                 organization_id = '',
                 external_id = '',
                 kind = 'shared',
+                visibility = 'private',
                 extraction_purpose = '',
                 extraction_include = [
                     ''
@@ -56,7 +57,13 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                 updated_at = '',
                 document_count = 0,
                 triple_count = 0,
-                entity_count = 0
+                entity_count = 0,
+                fingerprint = [
+                    yggy.models.list_projects_200_response_projects_inner_fingerprint_inner.listProjects_200_response_projects_inner_fingerprint_inner(
+                        share = 0, 
+                        dominant_type = '', )
+                    ],
+                is_member = True
             )
         else:
             return ListProjects200ResponseProjectsInner(
@@ -65,9 +72,16 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                 name = '',
                 color = '',
                 organization_id = '',
+                visibility = 'private',
                 document_count = 0,
                 triple_count = 0,
                 entity_count = 0,
+                fingerprint = [
+                    yggy.models.list_projects_200_response_projects_inner_fingerprint_inner.listProjects_200_response_projects_inner_fingerprint_inner(
+                        share = 0, 
+                        dominant_type = '', )
+                    ],
+                is_member = True,
         )
         """
 
