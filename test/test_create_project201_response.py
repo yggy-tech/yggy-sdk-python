@@ -42,9 +42,12 @@ class TestCreateProject201Response(unittest.TestCase):
                     slug = '', 
                     name = '', 
                     color = '', 
+                    icon = 'briefcase', 
+                    image = '', 
                     organization_id = '', 
                     external_id = '', 
                     kind = 'shared', 
+                    visibility = 'private', 
                     extraction_purpose = '', 
                     extraction_include = [
                         ''
@@ -54,6 +57,7 @@ class TestCreateProject201Response(unittest.TestCase):
                         ], 
                     extraction_guidance_revision = 0, 
                     entity_merge_mode = 'auto', 
+                    never_archive = True, 
                     created_at = '', 
                     updated_at = '', )
             )
@@ -65,9 +69,12 @@ class TestCreateProject201Response(unittest.TestCase):
                     slug = '', 
                     name = '', 
                     color = '', 
+                    icon = 'briefcase', 
+                    image = '', 
                     organization_id = '', 
                     external_id = '', 
                     kind = 'shared', 
+                    visibility = 'private', 
                     extraction_purpose = '', 
                     extraction_include = [
                         ''
@@ -77,6 +84,7 @@ class TestCreateProject201Response(unittest.TestCase):
                         ], 
                     extraction_guidance_revision = 0, 
                     entity_merge_mode = 'auto', 
+                    never_archive = True, 
                     created_at = '', 
                     updated_at = '', ),
         )

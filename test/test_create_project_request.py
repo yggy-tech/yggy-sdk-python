@@ -38,7 +38,8 @@ class TestCreateProjectRequest(unittest.TestCase):
             return CreateProjectRequest(
                 name = '0',
                 slug = 'p0',
-                color = 'gray'
+                color = 'gray',
+                icon = 'briefcase'
             )
         else:
             return CreateProjectRequest(

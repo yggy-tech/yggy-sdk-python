@@ -40,9 +40,12 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                 slug = '',
                 name = '',
                 color = '',
+                icon = 'briefcase',
+                image = '',
                 organization_id = '',
                 external_id = '',
                 kind = 'shared',
+                visibility = 'private',
                 extraction_purpose = '',
                 extraction_include = [
                     ''
@@ -52,11 +55,25 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                     ],
                 extraction_guidance_revision = 0,
                 entity_merge_mode = 'auto',
+                never_archive = True,
                 created_at = '',
                 updated_at = '',
                 document_count = 0,
                 triple_count = 0,
-                entity_count = 0
+                entity_count = 0,
+                fingerprint = [
+                    yggy.models.list_projects_200_response_projects_inner_fingerprint_inner.listProjects_200_response_projects_inner_fingerprint_inner(
+                        share = 0, 
+                        dominant_type = '', )
+                    ],
+                storage = yggy.models.list_projects_200_response_projects_inner_storage.listProjects_200_response_projects_inner_storage(
+                    state = 'active', 
+                    archived_at = '', 
+                    archive_bytes = 0, 
+                    search_incomplete = True, ),
+                archivable = True,
+                archives_at = '',
+                is_member = True
             )
         else:
             return ListProjects200ResponseProjectsInner(
@@ -64,10 +81,26 @@ class TestListProjects200ResponseProjectsInner(unittest.TestCase):
                 slug = '',
                 name = '',
                 color = '',
+                icon = 'briefcase',
+                image = '',
                 organization_id = '',
+                visibility = 'private',
                 document_count = 0,
                 triple_count = 0,
                 entity_count = 0,
+                fingerprint = [
+                    yggy.models.list_projects_200_response_projects_inner_fingerprint_inner.listProjects_200_response_projects_inner_fingerprint_inner(
+                        share = 0, 
+                        dominant_type = '', )
+                    ],
+                storage = yggy.models.list_projects_200_response_projects_inner_storage.listProjects_200_response_projects_inner_storage(
+                    state = 'active', 
+                    archived_at = '', 
+                    archive_bytes = 0, 
+                    search_incomplete = True, ),
+                archivable = True,
+                archives_at = '',
+                is_member = True,
         )
         """
 
