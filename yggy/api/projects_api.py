@@ -97,11 +97,11 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateProject201Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '403': "ListProjects400Response",
-            '409': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '403': "AppErrorResponse",
+            '409': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -169,11 +169,11 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateProject201Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '403': "ListProjects400Response",
-            '409': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '403': "AppErrorResponse",
+            '409': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -241,11 +241,11 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateProject201Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '403': "ListProjects400Response",
-            '409': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '403': "AppErrorResponse",
+            '409': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -338,6 +338,7 @@ class ProjectsApi:
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Page size, from 1 to 100.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Zero-based offset for pagination.")] = None,
         q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.")] = None,
+        storage: Annotated[Optional[StrictStr], Field(description="`archived` lists only archived projects, `active` leaves them out. Omit to list both.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).")] = None,
         sort_dir: Optional[StrictStr] = None,
         _request_timeout: Union[
@@ -355,7 +356,7 @@ class ProjectsApi:
     ) -> ListProjects200Response:
         """List organization projects
 
-        List projects in the active organization with pagination, search, and sort. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
+        List projects in the active organization with pagination, search, and sort. Organization owners and admins and organization API keys see every shared project. Other members see the projects they are a member of, plus public projects, which come back with isMember false and no counts. Private projects they are not a member of are not listed and not counted in total. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
 
         :param limit: Page size, from 1 to 100.
         :type limit: int
@@ -363,6 +364,8 @@ class ProjectsApi:
         :type offset: int
         :param q: Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.
         :type q: str
+        :param storage: `archived` lists only archived projects, `active` leaves them out. Omit to list both.
+        :type storage: str
         :param sort_by: recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).
         :type sort_by: str
         :param sort_dir:
@@ -393,6 +396,7 @@ class ProjectsApi:
             limit=limit,
             offset=offset,
             q=q,
+            storage=storage,
             sort_by=sort_by,
             sort_dir=sort_dir,
             _request_auth=_request_auth,
@@ -403,9 +407,9 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListProjects200Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -424,6 +428,7 @@ class ProjectsApi:
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Page size, from 1 to 100.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Zero-based offset for pagination.")] = None,
         q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.")] = None,
+        storage: Annotated[Optional[StrictStr], Field(description="`archived` lists only archived projects, `active` leaves them out. Omit to list both.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).")] = None,
         sort_dir: Optional[StrictStr] = None,
         _request_timeout: Union[
@@ -441,7 +446,7 @@ class ProjectsApi:
     ) -> ApiResponse[ListProjects200Response]:
         """List organization projects
 
-        List projects in the active organization with pagination, search, and sort. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
+        List projects in the active organization with pagination, search, and sort. Organization owners and admins and organization API keys see every shared project. Other members see the projects they are a member of, plus public projects, which come back with isMember false and no counts. Private projects they are not a member of are not listed and not counted in total. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
 
         :param limit: Page size, from 1 to 100.
         :type limit: int
@@ -449,6 +454,8 @@ class ProjectsApi:
         :type offset: int
         :param q: Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.
         :type q: str
+        :param storage: `archived` lists only archived projects, `active` leaves them out. Omit to list both.
+        :type storage: str
         :param sort_by: recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).
         :type sort_by: str
         :param sort_dir:
@@ -479,6 +486,7 @@ class ProjectsApi:
             limit=limit,
             offset=offset,
             q=q,
+            storage=storage,
             sort_by=sort_by,
             sort_dir=sort_dir,
             _request_auth=_request_auth,
@@ -489,9 +497,9 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListProjects200Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -510,6 +518,7 @@ class ProjectsApi:
         limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Page size, from 1 to 100.")] = None,
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Zero-based offset for pagination.")] = None,
         q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.")] = None,
+        storage: Annotated[Optional[StrictStr], Field(description="`archived` lists only archived projects, `active` leaves them out. Omit to list both.")] = None,
         sort_by: Annotated[Optional[StrictStr], Field(description="recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).")] = None,
         sort_dir: Optional[StrictStr] = None,
         _request_timeout: Union[
@@ -527,7 +536,7 @@ class ProjectsApi:
     ) -> RESTResponseType:
         """List organization projects
 
-        List projects in the active organization with pagination, search, and sort. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
+        List projects in the active organization with pagination, search, and sort. Organization owners and admins and organization API keys see every shared project. Other members see the projects they are a member of, plus public projects, which come back with isMember false and no counts. Private projects they are not a member of are not listed and not counted in total. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
 
         :param limit: Page size, from 1 to 100.
         :type limit: int
@@ -535,6 +544,8 @@ class ProjectsApi:
         :type offset: int
         :param q: Case-insensitive substring search over project name and slug. Omit or leave blank to list every project.
         :type q: str
+        :param storage: `archived` lists only archived projects, `active` leaves them out. Omit to list both.
+        :type storage: str
         :param sort_by: recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive).
         :type sort_by: str
         :param sort_dir:
@@ -565,6 +576,7 @@ class ProjectsApi:
             limit=limit,
             offset=offset,
             q=q,
+            storage=storage,
             sort_by=sort_by,
             sort_dir=sort_dir,
             _request_auth=_request_auth,
@@ -575,9 +587,9 @@ class ProjectsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListProjects200Response",
-            '400': "ListProjects400Response",
-            '401': "ListProjects400Response",
-            '500': "ListProjects400Response",
+            '400': "AppErrorResponse",
+            '401': "AppErrorResponse",
+            '500': "AppErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -591,6 +603,7 @@ class ProjectsApi:
         limit,
         offset,
         q,
+        storage,
         sort_by,
         sort_dir,
         _request_auth,
@@ -626,6 +639,10 @@ class ProjectsApi:
         if q is not None:
             
             _query_params.append(('q', q))
+            
+        if storage is not None:
+            
+            _query_params.append(('storage', storage))
             
         if sort_by is not None:
             

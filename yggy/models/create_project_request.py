@@ -31,7 +31,8 @@ class CreateProjectRequest(BaseModel):
     name: Annotated[str, Field(min_length=1, strict=True, max_length=100)] = Field(description="Project name")
     slug: Annotated[str, Field(min_length=1, strict=True, max_length=50)] = Field(description="Project slug (used in URLs)")
     color: Optional[StrictStr] = Field(default=None, description="Project color preset (auto-assigned if omitted)")
-    __properties: ClassVar[List[str]] = ["name", "slug", "color"]
+    icon: Optional[StrictStr] = Field(default=None, description="Icon shown in place of the initials")
+    __properties: ClassVar[List[str]] = ["name", "slug", "color", "icon"]
 
     @field_validator('slug')
     def slug_validate_regular_expression(cls, value):
@@ -46,8 +47,18 @@ class CreateProjectRequest(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['gray', 'lime', 'purple', 'orange', 'cyan', 'rose', 'indigo', 'gold', 'coral']):
-            raise ValueError("must be one of enum values ('gray', 'lime', 'purple', 'orange', 'cyan', 'rose', 'indigo', 'gold', 'coral')")
+        if value not in set(['gray', 'lime', 'purple', 'orange', 'cyan', 'rose', 'indigo', 'gold', 'coral', 'green', 'plum', 'blue']):
+            raise ValueError("must be one of enum values ('gray', 'lime', 'purple', 'orange', 'cyan', 'rose', 'indigo', 'gold', 'coral', 'green', 'plum', 'blue')")
+        return value
+
+    @field_validator('icon')
+    def icon_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['briefcase', 'building', 'factory', 'warehouse', 'truck', 'package', 'wrench', 'cog', 'flask', 'heart', 'shield', 'scale', 'landmark', 'chart', 'users', 'handshake', 'megaphone', 'book', 'file', 'database', 'server', 'code', 'rocket', 'lightbulb', 'globe', 'leaf', 'zap', 'star']):
+            raise ValueError("must be one of enum values ('briefcase', 'building', 'factory', 'warehouse', 'truck', 'package', 'wrench', 'cog', 'flask', 'heart', 'shield', 'scale', 'landmark', 'chart', 'users', 'handshake', 'megaphone', 'book', 'file', 'database', 'server', 'code', 'rocket', 'lightbulb', 'globe', 'leaf', 'zap', 'star')")
         return value
 
     model_config = ConfigDict(
@@ -103,7 +114,8 @@ class CreateProjectRequest(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "slug": obj.get("slug"),
-            "color": obj.get("color")
+            "color": obj.get("color"),
+            "icon": obj.get("icon")
         })
         return _obj
 

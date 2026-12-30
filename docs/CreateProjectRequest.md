@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **str** | Project name | 
 **slug** | **str** | Project slug (used in URLs) | 
 **color** | **str** | Project color preset (auto-assigned if omitted) | [optional] 
+**icon** | **str** | Icon shown in place of the initials | [optional] 
 
 ## Example
 

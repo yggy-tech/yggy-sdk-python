@@ -100,11 +100,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_projects**
-> ListProjects200Response list_projects(limit=limit, offset=offset, q=q, sort_by=sort_by, sort_dir=sort_dir)
+> ListProjects200Response list_projects(limit=limit, offset=offset, q=q, storage=storage, sort_by=sort_by, sort_dir=sort_dir)
 
 List organization projects
 
-List projects in the active organization with pagination, search, and sort. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
+List projects in the active organization with pagination, search, and sort. Organization owners and admins and organization API keys see every shared project. Other members see the projects they are a member of, plus public projects, which come back with isMember false and no counts. Private projects they are not a member of are not listed and not counted in total. Default sort is recentlyViewed (last-viewed desc, falling back to createdAt desc), so a user with no views yet gets creation-time order. name orders by project name. Search is a case-insensitive substring over project name and slug.
 
 ### Example
 
@@ -146,12 +146,13 @@ with yggy.ApiClient(configuration) as api_client:
     limit = 20 # int | Page size, from 1 to 100. (optional) (default to 20)
     offset = 0 # int | Zero-based offset for pagination. (optional) (default to 0)
     q = 'q_example' # str | Case-insensitive substring search over project name and slug. Omit or leave blank to list every project. (optional)
+    storage = 'storage_example' # str | `archived` lists only archived projects, `active` leaves them out. Omit to list both. (optional)
     sort_by = recentlyViewed # str | recentlyViewed orders by the caller's last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive). (optional) (default to recentlyViewed)
     sort_dir = desc # str |  (optional) (default to desc)
 
     try:
         # List organization projects
-        api_response = api_instance.list_projects(limit=limit, offset=offset, q=q, sort_by=sort_by, sort_dir=sort_dir)
+        api_response = api_instance.list_projects(limit=limit, offset=offset, q=q, storage=storage, sort_by=sort_by, sort_dir=sort_dir)
         print("The response of ProjectsApi->list_projects:\n")
         pprint(api_response)
     except Exception as e:
@@ -168,6 +169,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Page size, from 1 to 100. | [optional] [default to 20]
  **offset** | **int**| Zero-based offset for pagination. | [optional] [default to 0]
  **q** | **str**| Case-insensitive substring search over project name and slug. Omit or leave blank to list every project. | [optional] 
+ **storage** | **str**| &#x60;archived&#x60; lists only archived projects, &#x60;active&#x60; leaves them out. Omit to list both. | [optional] 
  **sort_by** | **str**| recentlyViewed orders by the caller&#39;s last-viewed timestamp (falls back to createdAt desc when no views exist), createdAt orders by creation time, name orders by project name (case-insensitive). | [optional] [default to recentlyViewed]
  **sort_dir** | **str**|  | [optional] [default to desc]
 

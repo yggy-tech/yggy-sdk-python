@@ -8,12 +8,14 @@ Name | Type | Description | Notes
 **document_id** | **str** |  | 
 **step** | **str** |  | [optional] 
 **progress** | **float** |  | 
+**document_status** | **str** |  | [optional] 
 **message** | **str** |  | [optional] 
 **paused** | **bool** |  | [optional] 
 **completed** | **bool** |  | 
 **failed** | **bool** |  | 
 **stored** | **bool** |  | [optional] 
 **awaiting_ontology_review** | **bool** |  | [optional] 
+**awaiting_graph** | **bool** |  | [optional] 
 **ontology_review_id** | **str** |  | [optional] 
 **ontology_proposal_count** | **float** |  | [optional] 
 **error** | **str** |  | [optional] 
@@ -23,6 +25,7 @@ Name | Type | Description | Notes
 **workflow_error** | **str** |  | [optional] 
 **retryable** | **bool** |  | [optional] 
 **triples_extracted** | **float** |  | [optional] 
+**outcome** | **str** |  | [optional] 
 **input_tokens** | **float** |  | [optional] 
 **output_tokens** | **float** |  | [optional] 
 **extraction_tier** | **str** |  | [optional] 
